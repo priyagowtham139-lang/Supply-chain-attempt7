@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stackly Admin Dashboard</title>
+
+<link rel="stylesheet" href="admin-dashboard.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <img src="assets/stackly_logo_large.webp"
+            alt="Stackly Logo">
+
+            <h2>Admin Panel</h2>
+
+        </div>
+
+        <ul>
+
+            <li class="active">
+                <a href="#">
+                    <i class="fas fa-chart-line"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fas fa-users"></i>
+                    Users
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fas fa-box"></i>
+                    Inventory
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fas fa-truck"></i>
+                    Shipments
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Revenue
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Welcome Admin
+                </h1>
+
+                <p>
+                    Manage users, inventory, logistics and operations
+                </p>
+
+            </div>
+
+            <button id="logoutBtn"
+            class="logout-btn">
+
+                Logout
+
+            </button>
+
+        </header>
+
+        <!-- KPI CARDS -->
+
+        <section class="cards">
+
+            <div class="card">
+
+                <i class="fas fa-users"></i>
+
+                <h2>1,250</h2>
+
+                <p>Total Users</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fas fa-box"></i>
+
+                <h2>8,540</h2>
+
+                <p>Inventory Items</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fas fa-truck"></i>
+
+                <h2>320</h2>
+
+                <p>Active Shipments</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fas fa-dollar-sign"></i>
+
+                <h2>$980K</h2>
+
+                <p>Total Revenue</p>
+
+            </div>
+
+        </section>
+
+        <!-- USERS TABLE -->
+
+        <section class="table-section">
+
+            <h2>User Management</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>John Smith</td>
+                        <td>john@gmail.com</td>
+                        <td>User</td>
+                        <td>
+                            Active
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Priya</td>
+                        <td>priya@gmail.com</td>
+                        <td>Admin</td>
+                        <td>
+                            Active
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>David</td>
+                        <td>david@gmail.com</td>
+                        <td>User</td>
+                        <td>
+                            Active
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- INVENTORY -->
+
+        <section class="inventory-section">
+
+            <h2>Inventory Status</h2>
+
+            <div class="inventory-grid">
+
+                <div class="inventory-card">
+
+                    <h3>Warehouse A</h3>
+
+                    <p>2,500 Units</p>
+
+                </div>
+
+                <div class="inventory-card">
+
+                    <h3>Warehouse B</h3>
+
+                    <p>1,900 Units</p>
+
+                </div>
+
+                <div class="inventory-card">
+
+                    <h3>Warehouse C</h3>
+
+                    <p>3,200 Units</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SHIPMENTS -->
+
+        <section class="shipment-section">
+
+            <h2>Recent Shipments</h2>
+
+            <ul>
+
+                <li>
+                    Shipment #STK1023 Delivered
+                </li>
+
+                <li>
+                    Shipment #STK1024 In Transit
+                </li>
+
+                <li>
+                    Shipment #STK1025 Processing
+                </li>
+
+                <li>
+                    Shipment #STK1026 Dispatched
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- ANALYTICS -->
+
+        <section class="analytics">
+
+            <h2>Revenue Analytics</h2>
+
+            <div class="analytics-box">
+
+                Revenue Chart Area
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="admin-dashboard.js"></script>
+
+</body>
+</html>

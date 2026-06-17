@@ -1,0 +1,297 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#f8fafc;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+}
+
+.signup-container{
+
+    display:flex;
+
+    min-height:100vh;
+}
+
+/* LEFT SIDE */
+
+.signup-left{
+
+    flex:1;
+
+    position:relative;
+
+    background:url("assets/supply_chain.webp");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.overlay{
+
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+    rgba(15,23,42,.90),
+    rgba(37,99,235,.75)
+    );
+}
+
+.left-content{
+
+    position:relative;
+
+    z-index:2;
+
+    color:#fff;
+
+    text-align:center;
+
+    padding:40px;
+}
+
+.logo{
+
+    height:80px;
+
+    margin-bottom:20px;
+}
+
+.left-content h1{
+
+    font-size:3rem;
+
+    margin-bottom:20px;
+}
+
+.left-content p{
+
+    max-width:500px;
+
+    line-height:1.8;
+}
+
+/* RIGHT SIDE */
+
+.signup-right{
+
+    flex:1;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+
+    position:relative;
+}
+.error-msg{
+    display:block;
+    color:#ef4444;
+    font-size:13px;
+    margin-top:5px;
+}
+.back-home{
+
+    position:absolute;
+
+    top:30px;
+    right:20px;
+
+    color:#2563eb;
+
+    font-weight:600;
+}
+
+.signup-card{
+
+    width:100%;
+    max-width:400px;
+
+    background:#fff;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.08);
+
+    animation:fadeUp .8s ease;
+}
+
+.signup-card h2{
+
+    font-size:2rem;
+
+    margin-bottom:10px;
+}
+
+.signup-card p{
+
+    color:#64748b;
+
+    margin-bottom:25px;
+}
+
+.input-group{
+
+    margin-bottom:18px;
+}
+
+.input-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+}
+
+.input-group input,
+.input-group select{
+
+    width:100%;
+
+    padding:14px;
+
+    border:1px solid #d1d5db;
+
+    border-radius:12px;
+
+    outline:none;
+}
+
+.password-box{
+
+    position:relative;
+}
+
+.password-box span{
+
+    position:absolute;
+
+    right:15px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    cursor:pointer;
+
+    z-index:1;
+}
+
+.password-box input::-ms-reveal,
+.password-box input::-ms-clear{
+    display:none;
+}
+
+.checkbox-group{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:10px;
+
+    margin-bottom:25px;
+}
+
+.checkbox-group label{
+
+    font-size:14px;
+}
+
+.checkbox-group a{
+
+    color:#2563eb;
+}
+
+.signup-btn{
+
+    width:100%;
+
+    border:none;
+
+    background:#2563eb;
+
+    color:#fff;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.signup-btn:hover{
+
+    transform:translateY(-3px);
+}
+
+.login-link{
+
+    margin-top:25px;
+
+    text-align:center;
+}
+
+.login-link a{
+
+    color:#2563eb;
+
+    font-weight:600;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:900px){
+
+    .signup-container{
+        flex-direction:column;
+    }
+
+    .signup-left{
+        min-height:300px;
+    }
+
+    .left-content h1{
+        font-size:2rem;
+    }
+
+    .back-home{
+        top:20px;
+        right:20px;
+    }
+}

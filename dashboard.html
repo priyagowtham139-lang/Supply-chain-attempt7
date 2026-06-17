@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stackly User Dashboard</title>
+
+<link rel="stylesheet" href="dashboard.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="mobile-topbar" id="mobileTopbar">
+
+    <img src="assets/stackly_logo_white (1).webp"
+    alt="Stackly Logo">
+
+    <button
+    id="menuToggle"
+    class="menu-toggle"
+    aria-label="Toggle menu">
+
+        <i class="fas fa-bars"></i>
+
+    </button>
+
+</div>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <button
+        id="closeSidebar"
+        class="close-sidebar"
+        aria-label="Close menu">
+
+            &times;
+
+        </button>
+
+        <ul>
+
+            <li class="active" data-page="dashboard">
+                <a href="#">
+                    <i class="fas fa-chart-line"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li data-page="inventory">
+                <a href="#">
+                    <i class="fas fa-box"></i>
+                    Inventory
+                </a>
+            </li>
+
+            <li data-page="shipments">
+                <a href="#">
+                    <i class="fas fa-truck"></i>
+                    Shipments
+                </a>
+            </li>
+
+            <li data-page="warehousing">
+                <a href="#">
+                    <i class="fas fa-warehouse"></i>
+                    Warehousing
+                </a>
+            </li>
+
+            <li data-page="analytics">
+                <a href="#">
+                    <i class="fas fa-chart-pie"></i>
+                    Analytics
+                </a>
+            </li>
+
+            <li data-page="profile">
+                <a href="#">
+                    <i class="fas fa-user"></i>
+                    Profile
+                </a>
+            </li>
+
+            <li class="sidebar-logout" id="sidebarLogout">
+                <a href="#">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>
+                    Welcome,
+                    <span id="userName">
+                        User
+                    </span>
+                </h2>
+
+                <p>
+                    Manage your supply chain operations
+                </p>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE: DASHBOARD -->
+
+        <div class="page active" id="page-dashboard">
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <i class="fas fa-truck"></i>
+
+                    <h3>128</h3>
+
+                    <p>Active Shipments</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fas fa-box"></i>
+
+                    <h3>3,450</h3>
+
+                    <p>Inventory Items</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fas fa-warehouse"></i>
+
+                    <h3>12</h3>
+
+                    <p>Warehouses</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fas fa-dollar-sign"></i>
+
+                    <h3>$125K</h3>
+
+                    <p>Revenue</p>
+
+                </div>
+
+            </section>
+
+            <!-- PROFILE -->
+
+            <section class="profile-card">
+
+                <div>
+
+                    <h3>User Profile</h3>
+
+                    <p id="profileEmail">
+                        user@gmail.com
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- QUICK ACTIONS -->
+
+            <section class="actions-section">
+
+                <h3>Quick Actions</h3>
+
+                <div class="actions-grid">
+
+                    <button>
+                        Create Shipment
+                    </button>
+
+                    <button>
+                        Add Inventory
+                    </button>
+
+                    <button>
+                        Generate Report
+                    </button>
+
+                    <button>
+                        Track Order
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- RECENT ACTIVITY -->
+
+            <section class="activity-section">
+
+                <h3>Recent Activity</h3>
+
+                <ul>
+
+                    <li>
+                        Shipment #STK1023 Delivered Successfully
+                    </li>
+
+                    <li>
+                        Inventory Updated in Warehouse A
+                    </li>
+
+                    <li>
+                        New Procurement Request Generated
+                    </li>
+
+                    <li>
+                        Route Optimization Completed
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <!-- PERFORMANCE OVERVIEW -->
+
+            <section class="performance-section">
+
+                <h3>Performance Overview</h3>
+
+                <div class="perf-grid">
+
+                    <div class="perf-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>On-Time Delivery</h4>
+                        <span class="perf-value" data-target="94.2">0</span><span class="perf-unit">%</span>
+                        <div class="perf-bar">
+                            <div class="perf-fill" data-width="94.2"></div>
+                        </div>
+                    </div>
+
+                    <div class="perf-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>Fulfillment Rate</h4>
+                        <span class="perf-value" data-target="97.8">0</span><span class="perf-unit">%</span>
+                        <div class="perf-bar">
+                            <div class="perf-fill" data-width="97.8"></div>
+                        </div>
+                    </div>
+
+                    <div class="perf-card">
+                        <i class="fas fa-hourglass-half"></i>
+                        <h4>Avg Processing</h4>
+                        <span class="perf-value" data-target="2.4">0</span><span class="perf-unit">days</span>
+                        <div class="perf-bar">
+                            <div class="perf-fill" data-width="60"></div>
+                        </div>
+                    </div>
+
+                    <div class="perf-card">
+                        <i class="fas fa-exchange-alt"></i>
+                        <h4>Inventory Turnover</h4>
+                        <span class="perf-value" data-target="8.5">0</span><span class="perf-unit">x</span>
+                        <div class="perf-bar">
+                            <div class="perf-fill" data-width="85"></div>
+                        </div>
+                    </div>
+
+                    <div class="perf-card">
+                        <i class="fas fa-check-double"></i>
+                        <h4>Order Accuracy</h4>
+                        <span class="perf-value" data-target="99.1">0</span><span class="perf-unit">%</span>
+                        <div class="perf-bar">
+                            <div class="perf-fill" data-width="99.1"></div>
+                        </div>
+                    </div>
+
+                    <div class="perf-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <h4>Cost Per Order</h4>
+                        <span class="perf-value" data-target="24.50">0</span><span class="perf-unit">$</span>
+                        <div class="perf-bar">
+                            <div class="perf-fill" data-width="50"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Monthly Trend Chart -->
+
+                <div class="trend-chart">
+
+                    <h4>Monthly Performance Trend</h4>
+
+                    <div class="chart-bars">
+
+                        <div class="chart-col">
+                            <div class="bar" data-height="65">
+                                <span class="bar-label">Jan</span>
+                                <span class="bar-val">65</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-col">
+                            <div class="bar" data-height="72">
+                                <span class="bar-label">Feb</span>
+                                <span class="bar-val">72</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-col">
+                            <div class="bar" data-height="68">
+                                <span class="bar-label">Mar</span>
+                                <span class="bar-val">68</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-col">
+                            <div class="bar" data-height="78">
+                                <span class="bar-label">Apr</span>
+                                <span class="bar-val">78</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-col">
+                            <div class="bar" data-height="85">
+                                <span class="bar-label">May</span>
+                                <span class="bar-val">85</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-col">
+                            <div class="bar" data-height="91">
+                                <span class="bar-label">Jun</span>
+                                <span class="bar-val">91</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- PAGE: INVENTORY -->
+
+        <div class="page" id="page-inventory">
+
+            <section class="section-header">
+
+                <h3>Inventory Management</h3>
+
+                <p>Track and manage your inventory across all warehouses</p>
+
+            </section>
+
+            <div class="inv-summary">
+
+                <div class="inv-stat">
+                    <h4>Total Items</h4>
+                    <span>3,450</span>
+                </div>
+
+                <div class="inv-stat">
+                    <h4>Low Stock Items</h4>
+                    <span>23</span>
+                </div>
+
+                <div class="inv-stat">
+                    <h4>Categories</h4>
+                    <span>14</span>
+                </div>
+
+                <div class="inv-stat">
+                    <h4>Suppliers</h4>
+                    <span>38</span>
+                </div>
+
+            </div>
+
+            <table class="data-table">
+
+                <thead>
+
+                    <tr>
+                        <th>SKU</th>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Warehouse</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>SKU-1001</td>
+                        <td>Steel Bolts M12</td>
+                        <td>Hardware</td>
+                        <td>1,250</td>
+                        <td>Warehouse A</td>
+                        <td><span class="badge success">In Stock</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>SKU-1002</td>
+                        <td>Rubber Gaskets</td>
+                        <td>Seals</td>
+                        <td>340</td>
+                        <td>Warehouse B</td>
+                        <td><span class="badge warning">Low Stock</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>SKU-1003</td>
+                        <td>Hydraulic Pumps</td>
+                        <td>Machinery</td>
+                        <td>89</td>
+                        <td>Warehouse A</td>
+                        <td><span class="badge success">In Stock</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>SKU-1004</td>
+                        <td>LED Sensors</td>
+                        <td>Electronics</td>
+                        <td>0</td>
+                        <td>Warehouse C</td>
+                        <td><span class="badge danger">Out of Stock</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>SKU-1005</td>
+                        <td>PVC Tubing 2m</td>
+                        <td>Plumbing</td>
+                        <td>2,100</td>
+                        <td>Warehouse B</td>
+                        <td><span class="badge success">In Stock</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PAGE: SHIPMENTS -->
+
+        <div class="page" id="page-shipments">
+
+            <section class="section-header">
+
+                <h3>Shipments Tracking</h3>
+
+                <p>Monitor all active and completed shipments</p>
+
+            </section>
+
+            <div class="inv-summary">
+
+                <div class="inv-stat">
+                    <h4>Active</h4>
+                    <span>128</span>
+                </div>
+
+                <div class="inv-stat">
+                    <h4>In Transit</h4>
+                    <span>45</span>
+                </div>
+
+                <div class="inv-stat">
+                    <h4>Delivered Today</h4>
+                    <span>18</span>
+                </div>
+
+                <div class="inv-stat">
+                    <h4>Delayed</h4>
+                    <span>7</span>
+                </div>
+
+            </div>
+
+            <table class="data-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Shipment ID</th>
+                        <th>Origin</th>
+                        <th>Destination</th>
+                        <th>Status</th>
+                        <th>ETA</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>#STK1023</td>
+                        <td>New York, NY</td>
+                        <td>Los Angeles, CA</td>
+                        <td><span class="badge success">Delivered</span></td>
+                        <td>Jun 12, 2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>#STK1024</td>
+                        <td>Chicago, IL</td>
+                        <td>Houston, TX</td>
+                        <td><span class="badge info">In Transit</span></td>
+                        <td>Jun 18, 2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>#STK1025</td>
+                        <td>Miami, FL</td>
+                        <td>Seattle, WA</td>
+                        <td><span class="badge warning">Processing</span></td>
+                        <td>Jun 22, 2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>#STK1026</td>
+                        <td>Denver, CO</td>
+                        <td>Boston, MA</td>
+                        <td><span class="badge info">Dispatched</span></td>
+                        <td>Jun 20, 2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>#STK1027</td>
+                        <td>Atlanta, GA</td>
+                        <td>Phoenix, AZ</td>
+                        <td><span class="badge danger">Delayed</span></td>
+                        <td>Jun 25, 2026</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PAGE: WAREHOUSING -->
+
+        <div class="page" id="page-warehousing">
+
+            <section class="section-header">
+
+                <h3>Warehousing</h3>
+
+                <p>Overview of warehouse capacity and utilization</p>
+
+            </section>
+
+            <div class="wh-grid">
+
+                <div class="wh-card">
+                    <i class="fas fa-warehouse"></i>
+                    <h4>Warehouse A</h4>
+                    <p>New York, NY</p>
+                    <div class="wh-cap">
+                        <span>2,500 / 3,000 units</span>
+                        <div class="perf-bar">
+                            <div class="perf-fill" data-width="83"></div>
+                        </div>
+                    </div>
+                    <span class="wh-status">83% Utilized</span>
+                </div>
+
+                <div class="wh-card">
+                    <i class="fas fa-warehouse"></i>
+                    <h4>Warehouse B</h4>
+                    <p>Chicago, IL</p>
+                    <div class="wh-cap">
+                        <span>1,900 / 2,500 units</span>
+                        <div class="perf-bar">
+                            <div class="perf-fill" data-width="76"></div>
+                        </div>
+                    </div>
+                    <span class="wh-status">76% Utilized</span>
+                </div>
+
+                <div class="wh-card">
+                    <i class="fas fa-warehouse"></i>
+                    <h4>Warehouse C</h4>
+                    <p>Los Angeles, CA</p>
+                    <div class="wh-cap">
+                        <span>3,200 / 4,000 units</span>
+                        <div class="perf-bar">
+                            <div class="perf-fill" data-width="80"></div>
+                        </div>
+                    </div>
+                    <span class="wh-status">80% Utilized</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PAGE: ANALYTICS -->
+
+        <div class="page" id="page-analytics">
+
+            <section class="section-header">
+
+                <h3>Analytics Dashboard</h3>
+
+                <p>Detailed insights and reports for your supply chain</p>
+
+            </section>
+
+            <div class="analytics-grid">
+
+                <div class="analytics-card">
+                    <i class="fas fa-arrow-up"></i>
+                    <h4>Revenue Growth</h4>
+                    <span class="analytics-value">+12.5%</span>
+                    <p>vs last quarter</p>
+                </div>
+
+                <div class="analytics-card">
+                    <i class="fas fa-arrow-down"></i>
+                    <h4>Cost Reduction</h4>
+                    <span class="analytics-value">-5.8%</span>
+                    <p>vs last quarter</p>
+                </div>
+
+                <div class="analytics-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>Avg Delivery Time</h4>
+                    <span class="analytics-value">3.2d</span>
+                    <p>Reduced by 0.8d</p>
+                </div>
+
+                <div class="analytics-card">
+                    <i class="fas fa-thumbs-up"></i>
+                    <h4>Customer Satisfaction</h4>
+                    <span class="analytics-value">94%</span>
+                    <p>+2% from last month</p>
+                </div>
+
+            </div>
+
+            <div class="analytics-chart-area">
+
+                <h4>Quarterly Revenue</h4>
+
+                <div class="chart-bars">
+
+                    <div class="chart-col">
+                        <div class="bar" data-height="55" style="background:linear-gradient(180deg,#10b981,#059669)">
+                            <span class="bar-label">Q1</span>
+                            <span class="bar-val">$55K</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-col">
+                        <div class="bar" data-height="72" style="background:linear-gradient(180deg,#10b981,#059669)">
+                            <span class="bar-label">Q2</span>
+                            <span class="bar-val">$72K</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-col">
+                        <div class="bar" data-height="88" style="background:linear-gradient(180deg,#10b981,#059669)">
+                            <span class="bar-label">Q3</span>
+                            <span class="bar-val">$88K</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-col">
+                        <div class="bar" data-height="95" style="background:linear-gradient(180deg,#10b981,#059669)">
+                            <span class="bar-label">Q4</span>
+                            <span class="bar-val">$95K</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PAGE: PROFILE -->
+
+        <div class="page" id="page-profile">
+
+            <section class="section-header">
+
+                <h3>My Profile</h3>
+
+                <p>Manage your account information</p>
+
+            </section>
+
+            <div class="profile-detail">
+
+                <div class="profile-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+
+                <div class="profile-info">
+
+                    <div class="profile-row">
+                        <span class="profile-label">Name</span>
+                        <span class="profile-value" id="profileName">User</span>
+                    </div>
+
+                    <div class="profile-row">
+                        <span class="profile-label">Email</span>
+                        <span class="profile-value" id="profileEmail2">user@gmail.com</span>
+                    </div>
+
+                    <div class="profile-row">
+                        <span class="profile-label">Role</span>
+                        <span class="profile-value" id="profileRole">User</span>
+                    </div>
+
+                    <div class="profile-row">
+                        <span class="profile-label">Member Since</span>
+                        <span class="profile-value">January 2026</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer class="dash-footer">
+
+            <div class="dash-footer-inner">
+
+                <div class="dash-footer-brand">
+
+                    <a href="#">
+                        <img src="assets/stackly_logo_white (1).webp"
+                        alt="Stackly Logo">
+                    </a>
+
+                    <p>
+                        Intelligent supply chain solutions
+                        that drive efficiency and growth.
+                    </p>
+
+                    <div class="dash-social">
+
+                        <a href="404.html"
+                        target="_blank"
+                        aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="404.html"
+                        target="_blank"
+                        aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="404.html"
+                        target="_blank"
+                        aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
+                        <a href="404.html"
+                        target="_blank"
+                        aria-label="Twitter">
+                            <i class="fab fa-x-twitter"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="dash-footer-col">
+
+                    <h3>Quick Links</h3>
+
+                    <ul>
+                        <li><a href="#">Dashboard</a></li>
+                        <li><a href="#">Inventory</a></li>
+                        <li><a href="#">Shipments</a></li>
+                        <li><a href="#">Warehousing</a></li>
+                    </ul>
+
+                </div>
+
+                <div class="dash-footer-col">
+
+                    <h3>Support</h3>
+
+                    <ul>
+                        <li><a href="404.html">Help Center</a></li>
+                        <li><a href="404.html">Documentation</a></li>
+                        <li><a href="404.html">API Status</a></li>
+                        <li><a href="404.html">Contact Us</a></li>
+                    </ul>
+
+                </div>
+
+                <div class="dash-footer-col">
+
+                    <h3>Contact</h3>
+
+                    <ul>
+                        <li>📍 Salem, Tamil Nadu</li>
+                        <li>📞 +91 98765 43210</li>
+                        <li>✉ support@stackly.com</li>
+                        <li>🕒 Mon - Sat : 9AM - 6PM</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div class="dash-footer-bottom">
+
+                <p>
+                    &copy; 2026 Stackly Supply Chain Solutions.
+                    All Rights Reserved.
+                </p>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>
